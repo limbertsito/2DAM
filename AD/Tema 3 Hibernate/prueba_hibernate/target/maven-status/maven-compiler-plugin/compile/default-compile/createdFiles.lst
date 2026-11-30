@@ -1,0 +1,4 @@
+prueba\prueba_hibernate\modelo\Alumno.class
+prueba\prueba_hibernate\Prueba_hibernate.class
+prueba\prueba_hibernate\util\HibernateUtil.class
+prueba\prueba_hibernate\dao\AlumnoDAO.class
