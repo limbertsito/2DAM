@@ -1,4 +1,4 @@
-package com.example.laboratoriodecarteles.ui.componentes
+package com.example.laboratoriodecarteles.ui.vista
 
 import android.os.Build
 import androidx.annotation.RequiresApi
@@ -16,7 +16,6 @@ internal fun LocalDate.textoLargo(): String =
     format(DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG).withLocale(Locale.forLanguageTag("es-ES")))
 
 @RequiresApi(Build.VERSION_CODES.O)
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SelectorFecha(fecha: LocalDate?, alElegir: (LocalDate) -> Unit) {
     var abierto by rememberSaveable { mutableStateOf(false) }
