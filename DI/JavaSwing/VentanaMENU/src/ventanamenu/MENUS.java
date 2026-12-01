@@ -5,15 +5,20 @@
 package ventanamenu;
 
 import java.awt.Color;
+import java.io.File;
+import java.io.IOException;
 import javax.swing.JColorChooser;
+import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
+import javax.swing.plaf.FileChooserUI;
+import java.util
 
 /**
  *
  * @author limbert.lovcub
  */
 public class MENUS extends javax.swing.JFrame {
-
+    JFileChooser fileChooser = new JFileChooser();
     /**
      * Creates new form MENUS
      */
@@ -34,7 +39,7 @@ public class MENUS extends javax.swing.JFrame {
         menuArchivo = new javax.swing.JMenu();
         jMenuItem3 = new javax.swing.JMenuItem();
         jMenu2 = new javax.swing.JMenu();
-        jMenuItem4 = new javax.swing.JMenuItem();
+        ExportarCSV = new javax.swing.JMenuItem();
         jMenuItem5 = new javax.swing.JMenuItem();
         MenuEdicion = new javax.swing.JMenu();
         jMenu1 = new javax.swing.JMenu();
@@ -59,8 +64,13 @@ public class MENUS extends javax.swing.JFrame {
 
         jMenu2.setText("Exportar");
 
-        jMenuItem4.setText("CSV");
-        jMenu2.add(jMenuItem4);
+        ExportarCSV.setText("CSV");
+        ExportarCSV.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ExportarCSVActionPerformed(evt);
+            }
+        });
+        jMenu2.add(ExportarCSV);
 
         jMenuItem5.setText("JSON");
         jMenu2.add(jMenuItem5);
@@ -167,6 +177,19 @@ public class MENUS extends javax.swing.JFrame {
          Color color = JColorChooser.showDialog(this, "Elige un color ", this.getContentPane().getBackground());
     }//GEN-LAST:event_jMenuItem1ActionPerformed
 
+    private void ExportarCSVActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ExportarCSVActionPerformed
+        // TODO add your handling code here:
+        if(fileChooser.showOpenDialog(this)==JFileChooser.APPROVE_OPTION){
+            File fichero = fileChooser.getSelectedFile();
+            try{
+                fichero.createNewFile();
+                
+            }catch(IOException e){
+            Logger
+            }
+        }
+    }//GEN-LAST:event_ExportarCSVActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -203,6 +226,7 @@ public class MENUS extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JMenuItem ExportarCSV;
     private javax.swing.JMenu MenuEdicion;
     private javax.swing.JMenu jMenu1;
     private javax.swing.JMenu jMenu2;
@@ -210,7 +234,6 @@ public class MENUS extends javax.swing.JFrame {
     private javax.swing.JMenuItem jMenuItem1;
     private javax.swing.JMenuItem jMenuItem2;
     private javax.swing.JMenuItem jMenuItem3;
-    private javax.swing.JMenuItem jMenuItem4;
     private javax.swing.JMenuItem jMenuItem5;
     private javax.swing.JMenuItem mcbOscuro;
     private javax.swing.JMenu menuArchivo;
