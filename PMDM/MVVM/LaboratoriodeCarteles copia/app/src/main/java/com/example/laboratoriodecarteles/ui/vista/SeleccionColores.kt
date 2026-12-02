@@ -1,4 +1,4 @@
-package com.example.laboratoriodecarteles.ui.vista
+      package com.example.laboratoriodecarteles.ui.vista
 
 import android.widget.Button
 import androidx.compose.foundation.layout.Arrangement

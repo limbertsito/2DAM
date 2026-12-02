@@ -37,10 +37,9 @@ fun VistaPreviaCartel(
     incluirFecha: Boolean,
     modifier: Modifier = Modifier
 ) {
-    val colorRes = if (colorFondo == FondoValor.INDIGO) {
-        R.drawable.cartel_indigo
-    } else {
-        R.drawable.cartel_terracota
+    var colorRes = when (colorFondo) {
+        FondoValor.INDIGO -> R.drawable.cartel_indigo
+        FondoValor.TERRACOTA->R.drawable.cartel_terracota
     }
 
     Card(
