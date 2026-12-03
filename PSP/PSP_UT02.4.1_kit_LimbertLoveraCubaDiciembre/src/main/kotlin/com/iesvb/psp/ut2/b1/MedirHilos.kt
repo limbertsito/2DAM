@@ -19,7 +19,23 @@ fun medir(tareas: Int, virtuales: Boolean): Long {
     //    y añádelo a la lista
     // 3. Espera a que terminen todos (join)
     // 4. Devuelve la hora actual menos la de inicio
-    return 0                        // cámbialo por el tiempo medido
+    val horaInicio = System.currentTimeMillis()
+    val hilos = ArrayList<Thread>()
+    for (i in 1..tareas ) {
+        if(virtuales) {
+           val h=Thread.ofVirtual().start(Espera())
+            hilos.add(h)
+        }else{
+            val  h=Thread.ofPlatform().start(Espera())
+            hilos.add(h)
+        }
+
+    }
+    for (hilos in hilos) {
+        hilos.join()
+    }
+    val horaFinal = System.currentTimeMillis()
+    return horaFinal-horaInicio                    // cámbialo por el tiempo medido
 }
 
 fun main() {
@@ -28,4 +44,10 @@ fun main() {
     //   1. Mide con hilos de plataforma y después con virtuales
     //   2. Escribe una fila de la tabla. Para alinear las columnas:
     //      println("%6d   %7d ms   %6d ms".format(tareas, plataforma, virtuales))
+    for (tareas in intArrayOf(100,1_000,10_000)) {
+        val plataforma = medir(tareas,false)
+
+        val virtuales= medir(tareas,true)
+        println("%6d   %7d ms   %6d ms".format(tareas, plataforma, virtuales))
+    }
 }

@@ -7,10 +7,12 @@ import kotlin.concurrent.thread
 // CajasCorregidas.kt · B2.3: la caja de CajaRegistradora.kt corregida de tres formas
 // (código de partida: completa lo que indican los comentarios)
 // CAJEROS y COBROS vienen de CajaRegistradora.kt (mismo paquete).
+
 class CajaSynchronized {
     var totalCentimos = 0
 
     // Forma 1: marca la función con @Synchronized
+    @Synchronized
     fun cobrar(centimos: Int) {
         totalCentimos += centimos
     }
@@ -22,7 +24,13 @@ class CajaLock {
 
     // Forma 2: lock.lock() antes de sumar y lock.unlock() dentro de un finally
     fun cobrar(centimos: Int) {
-        totalCentimos += centimos
+        lock.lock()
+        try {
+
+            totalCentimos += centimos
+        }finally {
+            lock.unlock()
+        }
     }
 }
 
@@ -31,6 +39,7 @@ class CajaAtomica {
 
     // Forma 3: suma con totalCentimos.addAndGet(centimos)
     fun cobrar(centimos: Int) {
+         var total = totalCentimos.addAndGet(centimos)
     }
 }
 
@@ -48,7 +57,21 @@ fun main() {
     println("synchronized:  ${a.totalCentimos} de $esperado en $ms ms")
 
     // Repite con una CajaLock: "ReentrantLock: … de … en … ms"
+    var inicioB = System.currentTimeMillis()
+    val b = CajaLock()
+    var cajerosB = ArrayList<Thread>()
+    for (i in 1..CAJEROS) cajerosB.add(thread { for (j in 1..COBROS) b.cobrar(1) })
+    for (c in cajerosB) c.join()
+    var msB = System.currentTimeMillis() - inicioB
+    println("Lockeada:  ${b.totalCentimos} de $esperado en $msB ms")
 
     // Repite con una CajaAtomica: "AtomicInteger: … de … en … ms"
     // (el total se lee con totalCentimos.get())
+    var inicioD = System.currentTimeMillis()
+    val d = CajaAtomica()
+    var cajerosD = ArrayList<Thread>()
+    for (i in 1..CAJEROS) cajerosD.add(thread { for (j in 1..COBROS) d.cobrar(1) })
+    for (c in cajerosD) c.join()
+    var msD = System.currentTimeMillis() - inicioD
+    println("Atomica:  ${d.totalCentimos.get()} de $esperado en $msD ms")
 }

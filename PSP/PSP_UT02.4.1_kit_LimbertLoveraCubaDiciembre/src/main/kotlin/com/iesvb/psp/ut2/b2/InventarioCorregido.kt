@@ -7,6 +7,7 @@ import kotlin.concurrent.thread
 // (código de partida: completa lo que indican los comentarios)
 class InventarioSeguro(var stock: Int) {
     // Protege la función ENTERA (comprobar y restar) con @Synchronized
+    @Synchronized
     fun vender(): Boolean {
         if (stock > 0) {
             Thread.sleep(1)
@@ -25,6 +26,11 @@ fun main() {
         for (i in 1..4) {
             cajas.add(thread {
                 // 50 veces: si inventario.vender() devuelve true, suma 1 a vendidas (incrementAndGet)
+                for (i in 1..50) {
+                    if (inventario.vender()) {
+                        vendidas.incrementAndGet()
+                    }
+                }
             })
         }
         for (c in cajas) c.join()

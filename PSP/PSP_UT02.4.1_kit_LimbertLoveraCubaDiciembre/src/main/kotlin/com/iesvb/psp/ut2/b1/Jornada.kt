@@ -15,10 +15,34 @@ fun main() {
         //   catch: sleep lanza InterruptedException si interrumpen al hilo mientras duerme.
         //          Escribe con log cuántas entregas ha hecho y termina
         //          (nunca dejes el catch vacío)
+        try {
+
+            for (i in 1..10) {
+                Thread.sleep(300)
+                hechas++
+                log("entregas: $hechas")
+                if (hechas == 10) {
+                    log("He terminado todas")
+                }
+            }
+        }catch(e : InterruptedException){
+            log("interrunpida -> Entregas que ha dado timepo a hacer $hechas")
+
+        }
+
     }
+
 
     // 1. Espera al repartidor como mucho 1 segundo: join(1_000)
     // 2. Si sigue vivo (isAlive), escribe un aviso con log, interrúmpelo (interrupt)
     //    y espera a que termine (join)
     // 3. Escribe con log las entregas hechas y si el repartidor sigue vivo
+    repartidor.join(1_000)
+    if (repartidor.isAlive) {
+        log("Repartidor esta vivo despues de 1 s")
+        repartidor.interrupt()
+        repartidor.join()
+    }
+    log("Repartidor esta vivo despues y ha hecho : ${hechas} , sigue vivo? ${repartidor.isAlive}" )
+
 }

@@ -16,13 +16,22 @@ val horno = Any()
 fun main() {
     // thread(start = false, …) crea el hilo pero NO lo arranca: así puedes ver el estado NEW
     val cocinero = thread(start = false, name = "cocinero") {
+
         // 1. Prepara la masa: duerme 300 ms                    (TIMED_WAITING)
         // 2. Espera el horno: synchronized(horno) { }           (BLOCKED si main lo tiene)
         // 3. Hornea: un bucle largo que sume, por ejemplo, 1 000 millones de i % 7  (RUNNABLE)
         // 4. Guarda la suma en resultado
+        Thread.sleep(300)
+        synchronized(horno) {
+
+            for (i in  1..1_000_000_000) {
+                resultado+= i%7
+            }
+        }
     }
     val ayudante = thread(start = false, name = "ayudante") {
         // Espera a que termine el cocinero (join)               (WAITING)
+        cocinero.join()
     }
 
     // Consulta cada estado con log("…${cocinero.state}") en el momento adecuado:
@@ -33,4 +42,21 @@ fun main() {
     //      (el cocinero ya ha despertado y lo espera) y consulta -> BLOCKED
     //   5. Ya fuera del horno, duerme 20 ms y consulta          -> RUNNABLE
     //   6. Espera a los dos hilos (join) y consulta             -> TERMINATED
+    log("1- ${cocinero.state}")
+    cocinero.start()
+    ayudante.start()
+    Thread.sleep(100)
+    log("2- ${cocinero.state}")
+    log("3- ayudante :${ayudante.state}")
+    synchronized(horno) {
+        Thread.sleep(400)
+        log("4- ${cocinero.state}")
+    }
+    Thread.sleep(20)
+    log("5- ${cocinero.state}")
+
+    cocinero.join()
+    ayudante.join()
+    log("6- ${cocinero.state}")
+
 }

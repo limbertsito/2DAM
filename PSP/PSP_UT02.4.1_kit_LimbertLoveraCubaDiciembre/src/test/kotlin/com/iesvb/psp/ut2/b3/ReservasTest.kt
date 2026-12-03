@@ -16,6 +16,10 @@ class ReservasTest {
             // 2. Espérala como mucho 10 segundos: prueba.join(10_000)
             // 3. assertFalse(prueba.isAlive, "…"): si sigue viva, está bloqueada
             // 4. assertEquals(3200, total)
+            val prueba= thread { total = simular(false) }
+            prueba.join(10_000)
+            assertFalse(prueba.isAlive, "interbloqueo en la repeticion : $repeticion")
+            assertEquals(3200,total)
         }
     }
 }

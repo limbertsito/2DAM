@@ -29,11 +29,18 @@ fun main() {
         val p = consultarPrecio()
         val e = consultarEnvio()
         var ms = System.currentTimeMillis() - inicio
-        log("seguidas: stock $s, precio $p, envío $e días en $ms ms")
 
         inicio = System.currentTimeMillis()
         // 1. Lanza las tres consultas a la vez: val stock = async { consultarStock() }, y lo mismo con precio y envío
         // 2. Recoge los tres resultados con await(): val s2 = stock.await()…
         // 3. Mide el tiempo y escribe: "a la vez: stock …, precio …, envío … días en … ms"
+        val stock= async { consultarStock() }
+        val precio = async { consultarPrecio() }
+        val envio = async { consultarEnvio() }
+        val s2=stock.await()
+        val p2=precio.await()
+        val e2=envio.await()
+        log("seguidas: stock $s, precio $p, envío $e días en $ms ms")
+
     }
 }

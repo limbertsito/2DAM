@@ -24,6 +24,13 @@ fun medir(calcular: Boolean, hilos: Int): Long {
     val pendientes = ArrayList<Future<*>>()
     // 1. Envía 16 Trabajo(calcular) con pool.submit(…) y guarda los Future en pendientes
     // 2. Espera a todos con get()
+    for (i in 1..16) {
+        pendientes.add(pool.submit(Trabajo(calcular)))
+
+    }
+    for (p in pendientes) {
+        p.get()
+    }
     pool.shutdown()
     return System.currentTimeMillis() - inicio
 }
@@ -35,4 +42,7 @@ fun main() {
     println("Hilos   Cálculo   Espera")
     // Para h en intArrayOf(1, 2, nucleos, 16), escribe una fila con medir(true, h) y medir(false, h):
     //   println("%5d   %5d ms  %5d ms".format(h, …, …))
+    for (h in intArrayOf(1,2,nucleos,16)) {
+        println("%5d   %5d ms  %5d ms".format(h, medir(true, h), medir(false, h)))
+    }
 }

@@ -19,6 +19,20 @@ fun reservarEnOrden(a: ProductoSeguro, b: ProductoSeguro): Boolean {
     // 1. Si b.nombre < a.nombre, intercambia primero y segundo
     // 2. synchronized(primero) { synchronized(segundo) { … } }
     // 3. Dentro: si los dos tienen stock > 0, resta 1 a cada uno y devuelve true
+    if(b.nombre<a.nombre){
+        primero=b
+        segundo =a
+    }
+    synchronized(primero){
+        synchronized(segundo){
+            if(primero.stock>0 && segundo.stock>0){
+                primero.stock--
+                segundo.stock--
+                return true
+            }
+
+        }
+    }
     return false
 }
 
@@ -29,7 +43,29 @@ fun reservarConTryLock(a: ProductoSeguro, b: ProductoSeguro): Boolean {
         //      try { 2. Lo mismo con b.lock; si lo consigues:
         //                 try { reserva como en la solución 1 y return } finally { b.lock.unlock() }
         //      } finally { a.lock.unlock() }
-        return false                                    // provisional: bórrala al completar los pasos
+        if (a.lock.tryLock(10,TimeUnit.MILLISECONDS)) {
+            try {
+                if (b.lock.tryLock(10, TimeUnit.MILLISECONDS)) {
+                    try {
+                        if (a.stock > 0 && b.stock > 0) {
+                            a.stock--
+                            b.stock--
+                            return true
+
+
+                        }
+                        return false
+                    } finally {
+                        b.lock.unlock()
+                    }
+                }
+
+            }finally {
+                a.lock.unlock()
+            }
+        }
+
+                                        // provisional: bórrala al completar los pasos
         // 3. Si no has conseguido los dos, espera al azar antes de reintentar
         Thread.sleep(Random.nextLong(1, 10))
     }
