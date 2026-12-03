@@ -23,9 +23,13 @@ val FIN = Pedido(-1, 0, 0, 0)                       // píldora venenosa (B4.1)
 // TODO: KDoc de la clase: ¿es segura entre hilos? ¿por qué?
 class Estadisticas {
     val aceptados = AtomicInteger()
+
     // 1. Añade rechazados y traspasos, igual que aceptados
     // 2. Añade vendidas: un AtomicInteger por producto
     //    val vendidas = Array(PRODUCTOS.size) { AtomicInteger() }
+    val rechazados = AtomicInteger()
+    val traspasos = AtomicInteger()
+    val vendidas = Array(PRODUCTOS.size) { AtomicInteger() }
 }
 
 // Paso 6 · Un transportista tarda entre 20 y 60 ms en contestar con su precio (céntimos).
@@ -40,6 +44,16 @@ fun elegirTransportista(): Int {
     runBlocking {
         // 3. Lanza las tres consultas con async { consultarTransportista(Random.nextInt(300, 600)) }
         // 4. Recoge los tres precios con await() y guarda en mejor el menor (minOf(x, y, z))
+        val a = async { consultarTransportista(Random.nextInt(300, 600)) }
+        val b = async { consultarTransportista(Random.nextInt(300, 600)) }
+
+        val c = async { consultarTransportista(Random.nextInt(300, 600)) }
+        val a2=a.await()
+        val b2=b.await()
+        val c2=c.await()
+        var menor= minOf(a2,b2,c2)
+
+        mejor = menor
     }
     return mejor
 }
@@ -55,6 +69,19 @@ fun procesar(pedido: Pedido, almacenes: Array<Almacen>, estadisticas: Estadistic
     //    vendidas[pedido.producto], elige transportista y escribe con log() una línea como
     //    "pedido 12: 3 raton desde Leon, envío 342 céntimos"
     // 8. Si no: suma 1 a rechazados y escribe "pedido 12: sin stock de raton"
+    var aceptado= propio.reservar(pedido.producto,pedido.unidades)
+    if(!aceptado){
+        if(traspasar(otro, propio,pedido.producto,pedido.unidades)){
+            estadisticas.traspasos.incrementAndGet()
+            aceptado=propio.reservar(pedido.producto,pedido.unidades)
+        }
+    }
+    if (aceptado){
+        estadisticas.aceptados.incrementAndGet()
+        estadisticas.vendidas.
+    }
+
+
 }
 
 fun main() {

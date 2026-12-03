@@ -7,25 +7,35 @@ package com.iesvb.psp.ut2.b6
 // Di si es segura entre hilos y qué cerrojo protege el stock.
 class Almacen(val nombre: String) {
     // Una posición por producto del catálogo: stock[0] es el de PRODUCTOS[0], …
-    val stock = IntArray(PRODUCTOS.size)
+    var stock = IntArray(PRODUCTOS.size)
 
     init {
         // 1. Pon STOCK_INICIAL unidades en cada posición de stock (un for sobre stock.indices)
+        for (i in stock.indices){
+            stock[i]= STOCK_INICIAL
+        }
     }
 
     // Resta las unidades si hay suficientes y devuelve true; si no hay, no toca nada y
     // devuelve false. Comprobar y restar tienen que ser UNA sola operación (B2.3):
     // ¿qué pasa si dos hilos comprueban a la vez que queda 1 unidad?
     // 2. Protege la función con el cerrojo del propio almacén (@Synchronized, como en B2.3)
+    @Synchronized
     fun reservar(producto: Int, unidades: Int): Boolean {
         // 3. Si stock[producto] >= unidades: réstalas y devuelve true
         // 4. Si no, devuelve false
+        if(stock[producto]>=unidades){
+            stock[producto]-=unidades
+            return true
+        }
         return false
     }
 
     // Devuelve las unidades que quedan de un producto.
     // 5. Protégela con el mismo cerrojo: así nunca lee un valor a medio cambiar
+    @Synchronized
     fun consultar(producto: Int): Int {
+
         return stock[producto]
     }
 }
@@ -40,5 +50,20 @@ fun traspasar(origen: Almacen, destino: Almacen, producto: Int, unidades: Int): 
     // 7. synchronized(primero) { synchronized(segundo) { … } }
     // 8. Dentro: si origen.stock[producto] >= unidades, resta en origen, suma en destino
     //    y devuelve true; si no, devuelve false
+    var primero=origen
+    var segundo = destino
+    if(destino.nombre<origen.nombre){
+        primero=destino
+        segundo=origen
+    }
+    synchronized(primero){
+        synchronized(segundo){
+            if (origen.stock[producto]>=unidades) {
+                origen.stock[producto] -= unidades
+                destino.stock[producto] += unidades
+                return true
+            }
+        }
+    }
     return false
 }
