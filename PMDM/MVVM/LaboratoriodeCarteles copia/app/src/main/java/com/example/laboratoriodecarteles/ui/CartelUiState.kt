@@ -15,4 +15,7 @@ data class CarteUiState(
 enum class FondoValor {
     INDIGO,TERRACOTA
 }
+data class Objeto(
+    val nombre
+)
 
