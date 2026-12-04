@@ -24,18 +24,107 @@ public class calculadora_GRID extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        java.awt.GridBagConstraints gridBagConstraints;
+
+        jPanel1 = new javax.swing.JPanel();
+        jButton1 = new javax.swing.JButton();
+        jButton2 = new javax.swing.JButton();
+        jButton3 = new javax.swing.JButton();
+        jButton4 = new javax.swing.JButton();
+        jButton5 = new javax.swing.JButton();
+        jButton6 = new javax.swing.JButton();
+        jButton7 = new javax.swing.JButton();
+        jButton8 = new javax.swing.JButton();
+        jButton9 = new javax.swing.JButton();
+        jButton10 = new javax.swing.JButton();
+        jButton11 = new javax.swing.JButton();
+        jButton12 = new javax.swing.JButton();
+        jButton13 = new javax.swing.JButton();
+        jButton14 = new javax.swing.JButton();
+        jButton15 = new javax.swing.JButton();
+        jButton16 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        java.awt.GridBagLayout jPanel1Layout = new java.awt.GridBagLayout();
+        jPanel1Layout.columnWidths = new int[] {1, 1, 1, 1};
+        jPanel1Layout.columnWeights = new double[] {1.0, 1.0, 1.0, 1.0};
+        jPanel1.setLayout(jPanel1Layout);
+
+        jButton1.setText("jButton1");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(36, 29, 0, 0);
+        jPanel1.add(jButton1, gridBagConstraints);
+
+        jButton2.setText("jButton2");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.gridwidth = 2;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(32, 83, 205, 262);
+        jPanel1.add(jButton2, gridBagConstraints);
+
+        jButton3.setText("jButton3");
+        jPanel1.add(jButton3, new java.awt.GridBagConstraints());
+
+        jButton4.setText("jButton4");
+        jPanel1.add(jButton4, new java.awt.GridBagConstraints());
+
+        jButton5.setText("jButton5");
+        jPanel1.add(jButton5, new java.awt.GridBagConstraints());
+
+        jButton6.setText("jButton6");
+        jPanel1.add(jButton6, new java.awt.GridBagConstraints());
+
+        jButton7.setText("jButton7");
+        jPanel1.add(jButton7, new java.awt.GridBagConstraints());
+
+        jButton8.setText("jButton8");
+        jPanel1.add(jButton8, new java.awt.GridBagConstraints());
+
+        jButton9.setText("jButton9");
+        jPanel1.add(jButton9, new java.awt.GridBagConstraints());
+
+        jButton10.setText("jButton10");
+        jPanel1.add(jButton10, new java.awt.GridBagConstraints());
+
+        jButton11.setText("jButton11");
+        jPanel1.add(jButton11, new java.awt.GridBagConstraints());
+
+        jButton12.setText("jButton12");
+        jPanel1.add(jButton12, new java.awt.GridBagConstraints());
+
+        jButton13.setText("jButton13");
+        jPanel1.add(jButton13, new java.awt.GridBagConstraints());
+
+        jButton14.setText("jButton14");
+        jPanel1.add(jButton14, new java.awt.GridBagConstraints());
+
+        jButton15.setText("jButton15");
+        jPanel1.add(jButton15, new java.awt.GridBagConstraints());
+
+        jButton16.setText("jButton16");
+        jPanel1.add(jButton16, new java.awt.GridBagConstraints());
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(88, 88, 88)
+                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
         );
 
         pack();
@@ -77,5 +166,22 @@ public class calculadora_GRID extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton jButton1;
+    private javax.swing.JButton jButton10;
+    private javax.swing.JButton jButton11;
+    private javax.swing.JButton jButton12;
+    private javax.swing.JButton jButton13;
+    private javax.swing.JButton jButton14;
+    private javax.swing.JButton jButton15;
+    private javax.swing.JButton jButton16;
+    private javax.swing.JButton jButton2;
+    private javax.swing.JButton jButton3;
+    private javax.swing.JButton jButton4;
+    private javax.swing.JButton jButton5;
+    private javax.swing.JButton jButton6;
+    private javax.swing.JButton jButton7;
+    private javax.swing.JButton jButton8;
+    private javax.swing.JButton jButton9;
+    private javax.swing.JPanel jPanel1;
     // End of variables declaration//GEN-END:variables
 }

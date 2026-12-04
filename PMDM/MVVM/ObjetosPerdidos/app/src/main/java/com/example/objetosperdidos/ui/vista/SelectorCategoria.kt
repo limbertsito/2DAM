@@ -24,7 +24,7 @@ fun SelectorCategorias(
                 FilterChip(
                     selected = filtroSeleccionado==it,
                     onClick = {alCambiar(it)},
-                    label = {Text(it.name)}
+                    label = {Text(it.name        )}
                 )
             }
         }

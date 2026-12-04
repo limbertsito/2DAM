@@ -151,17 +151,17 @@ public class Calculadora_V1 extends javax.swing.JFrame {
         // TODO add your handling code here:
       SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");  
        try {
-    // 1. Convertimos el texto ingresado a objetos Date
+    //  Convertimos el texto ingresado a objetos Date
     Date fecha1 = sdf.parse(RecogerFecha1.getText());
     Date fecha2 = sdf.parse(RecogerFecha2.getText());
 
-    // 2. Calculamos los milisegundos y la diferencia (tu código actual)
+    //  Calculamos los milisegundos y la diferencia 
     long f1 = fecha1.getTime();
     long f2 = fecha2.getTime();
     long diferencia = Math.abs(f1 - f2);
     long dias = diferencia / (1000 * 60 * 60 * 24);
 
-    // 3. Mostramos el resultado
+    // Mostramos el resultado
     jTextFieldMensajeResultado.setText("La diferencia entre ambas fechas es " + dias);
 
 } catch (Exception e) {
