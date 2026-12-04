@@ -19,6 +19,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.contadormvvm.utils.MAX
 import com.example.contadormvvm.utils.MIN
@@ -34,7 +35,7 @@ fun Contador(
 
 ){
     Box(modifier = Modifier.fillMaxSize()){
-        Text("Movimientos : $numMov",
+        Text("Movimientos : ${estado.numMovimientos}",
             style = MaterialTheme.typography.bodySmall,
             modifier = Modifier
                 .padding(16.dp)
@@ -44,7 +45,7 @@ fun Contador(
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Text(text = "Contador : $contador",
+            Text(text = "Contador : ${estado.contador}",
                 style = MaterialTheme.typography.headlineMedium
             )
 
@@ -52,7 +53,7 @@ fun Contador(
 
             Button(
                 onClick = onIncrementar,
-                enabled = contador<MAX
+                enabled = estado.contador<MAX
             ) {
                 Text("Incrementar")
             }
@@ -60,7 +61,7 @@ fun Contador(
 
             Button(
                 onClick = onDecrementar,
-                enabled = contador> MIN
+                enabled = estado.contador> MIN
             ) {
                 Text("Decrementar")
             }
@@ -82,9 +83,12 @@ fun PantallaContador(
     //Aqui metemos el estadp
     viewModel: ContadorViewModel = viewModel()
 ){
+    val estado by viewModel.uiState.collectAsStateWithLifecycle()
     Contador(
         //le decimos al contador qeu escuche el viewmodel y su variable
-        contador = viewModel.uiState,
+
+        //# le paso estado para que lo vea ya que no sabe como gestionar el estado
+        estado = estado,
         onIncrementar = {viewModel.incrementar()}, //SE PUEDE ESCRIBIR
         onDecrementar =viewModel::decrementar, //DE AMBAS MANERAS ya no es una lambda
         onReiniciar = viewModel::reiniciar,
