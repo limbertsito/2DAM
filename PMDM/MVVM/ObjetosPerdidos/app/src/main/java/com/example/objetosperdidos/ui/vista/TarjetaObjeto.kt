@@ -22,6 +22,7 @@ fun tarjetaObjeto(objeto: Objeto){
     ) {
     Column(
         Modifier.fillMaxWidth()
+            .padding(15.dp)
     ) {
         Text("${objeto.nombre.uppercase()}")
         Text("${objeto.filtro}")

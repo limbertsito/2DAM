@@ -8,7 +8,8 @@ enum class Filtro(cadena:String){
 //        )
 data class ObjetoUiState(
     val listaObjetosVisibles: List<Objeto>,
-    val categoriaActiva: Filtro?= null
+    val categoriaActiva: Filtro?= null,
+    val listaFiltros:List<Objeto>
 )
 data class Objeto(
     val nombre : String,

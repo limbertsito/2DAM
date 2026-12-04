@@ -20,6 +20,7 @@ fun PantallaInicio(
             modifier = Modifier.fillMaxSize()
                 .padding(innerPadding)
         ) {
+        MostraTarjetas()
 
         }
     }

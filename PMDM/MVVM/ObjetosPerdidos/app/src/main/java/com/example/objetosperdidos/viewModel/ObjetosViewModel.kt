@@ -7,5 +7,6 @@ import androidx.lifecycle.ViewModel
 import com.example.objetosperdidos.ui.ObjetoUiState
 
 class ObjetosViewModel: ViewModel() {
+
     var estado by mutableStateOf(ObjetoUiState())
 }
