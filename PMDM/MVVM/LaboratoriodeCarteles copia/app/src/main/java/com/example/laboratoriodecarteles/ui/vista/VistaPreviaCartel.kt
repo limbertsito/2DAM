@@ -4,6 +4,7 @@ import android.os.Build
 import android.util.Log
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -41,7 +42,7 @@ fun VistaPreviaCartel(
         FondoValor.INDIGO -> R.drawable.cartel_indigo
         FondoValor.TERRACOTA->R.drawable.cartel_terracota
     }
-
+    val colorBase = if (colorFondo == FondoValor.INDIGO) Color(0xFF3F51B5) else Color(0xFFD84315)
     Card(
         modifier = modifier
             .fillMaxWidth()
@@ -50,10 +51,11 @@ fun VistaPreviaCartel(
     ) {
         Box(
             modifier = Modifier.fillMaxSize()
+                .background(colorBase)
         ) {
             Log.d("imagen",colorRes.toString())
             Image(
-                painter = painterResource(id = colorRes),
+                painter = painterResource(colorRes),
                 contentDescription = "Fondo de color",
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize()
