@@ -1,0 +1,6 @@
+# libs.versions.toml · Versiones del proyecto en un solo sitio
+[versions]
+kotlin = "2.4.20"
+
+[plugins]
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
