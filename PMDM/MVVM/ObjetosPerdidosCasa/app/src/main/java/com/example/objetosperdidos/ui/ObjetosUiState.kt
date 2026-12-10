@@ -1,7 +1,7 @@
 package com.example.objetosperdidos.ui
 
-import com.example.objetosperdidos.modelo.ObjetoPerdido
-import com.example.objetosperdidos.modelo.listaObjetos
+import com.example.objetosperdidos.datos.ObjetoPerdido
+import com.example.objetosperdidos.datos.listaObjetos
 
 data class ObjetosUiState(
     val categoriaSeleccionada: String = "Todos",

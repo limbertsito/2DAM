@@ -1,4 +1,4 @@
-package com.example.objetosperdidos.modelo
+package com.example.objetosperdidos.datos
 
 data class ObjetoPerdido(
     val nombre: String,

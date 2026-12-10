@@ -4,8 +4,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
-import com.example.objetosperdidos.modelo.ObjetoPerdido
-import com.example.objetosperdidos.modelo.listaObjetos
+import com.example.objetosperdidos.datos.ObjetoPerdido
+import com.example.objetosperdidos.datos.listaObjetos
 import com.example.objetosperdidos.ui.ObjetosUiState
 
 class ObjetosViewModel : ViewModel() {
