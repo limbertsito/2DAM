@@ -13,7 +13,7 @@ import kotlin.text.Charsets.UTF_8
 // ServidorEco.kt · B2.2: devuelve cada línea que recibe, un cliente cada vez
 class ServidorEco(puerto: Int = 5000) {
     // TODO 1: crea el ServerSocket(puerto, 50, InetAddress.getLoopbackAddress()): solo escucha en 127.0.0.1
-    private val servidor: ServerSocket = TODO("crea el ServerSocket")
+    private val servidor: ServerSocket = ServerSocket(puerto,50, InetAddress
     val puerto: Int get() = servidor.localPort
 
     fun servir() {
