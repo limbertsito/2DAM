@@ -1,20 +1,42 @@
 import psycopg2
 
-listaPelis= []
-with open("fimes.txt","r") as leer:
+listaPelis = []
+with open("fimes.txt", "r") as leer:
     for filme in leer:
-        lista= filme.strip().split(">")
-        numero = lista[0]
-        titulo = lista[1]
-        duracion = lista[2]
-        devolver = (numero,titulo,duracion)
+        lista = filme.strip().split(">")
+        numero = float(lista[0])
+        titulo = str(lista[1])
+        duracion = int(lista[2])
+
+        devolver = (numero, titulo, duracion)
         listaPelis.append(devolver)
 
-for peli in listaPelis:
-    print(f"{int(peli[0]):05d} - {peli[1]:^12s} - {peli[2]}")
+try:
 
-conexion = psycopg2.connect(user="odoo", password="", host="localhost", port="5432")
-cursor = conexion.cursor()
-sentencia = "INSERT INTO film (film_id,title,length,language_id) VALUES (%s,%s,%s,%s);"
-datos = ()
-cursor.execute()
+    conexion = psycopg2.connect(
+            user="odoo",
+            password="",
+            host="localhost",
+            port="5432",
+            database="dvdrental")
+
+    cursor = conexion.cursor()
+    sentencia = "INSERT INTO film (film_id,title,length,language_id) VALUES (%s,%s,%s,%s);"
+
+    for peli in listaPelis:
+        print(f"{peli[0]:05.1f} - {peli[1]:^12s} - {peli[2]}")
+        datos = (peli[0], peli[1], peli[2], 1)
+
+        cursor.execute(sentencia, datos)
+
+    conexion.commit()
+
+except Exception:
+    print("Error al trabajr con la base de datos.")
+    conexion.rollback()
+finally:
+    """Cerramos la conexion"""
+    if cursor:
+        cursor.close()
+    if conexion:
+        conexion.close()
