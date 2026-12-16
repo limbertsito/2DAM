@@ -1,9 +1,11 @@
 package com.example.mihucha.ui
 
-val CANTIDADES_INGRESO = listOf(1,5,10)
+val CANTIDADES_INGRESO = listOf(1, 5, 10)
+val OBJETIVOS_DISPONIBLES = listOf(50, 100, 200)
+const val CANTIDAD_RETIRO = 5
 data class HuchaUiState(
     val saldo: Int = 0,
-    val objetivo: Int = 0,
+    val objetivo: Int = 100,
     val numeroIngresos: Int = 0
 
     ) {
@@ -17,9 +19,9 @@ data class HuchaUiState(
         get()  = (objetivo - saldo).coerceAtLeast(0)
 
     val conseguido : Boolean
-        get( )= saldo> objetivo
+        get( )= saldo>= objetivo
 
     val puedeRetirar : Boolean
-        get() = saldo>0
+        get() = saldo>CANTIDAD_RETIRO
 
      }
