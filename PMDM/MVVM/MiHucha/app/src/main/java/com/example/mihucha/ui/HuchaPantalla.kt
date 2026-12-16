@@ -65,7 +65,7 @@ fun HuchaPantalla(
                 )
 
                 Text(
-                    text = "Ingresos: ${uiState.numeroIngresos}",
+                    text = "Ingresos: ${uiState.ingresos}",
                     modifier = Modifier
                         .fillMaxWidth()
                         .wrapContentWidth(Alignment.End)

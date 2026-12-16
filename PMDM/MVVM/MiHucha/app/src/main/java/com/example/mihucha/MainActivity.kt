@@ -13,7 +13,9 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.mihucha.datastore.HuchaDataStore
 import com.example.mihucha.ui.HuchaViewModel
 import com.example.mihucha.ui.HuchaPantalla
 import com.example.mihucha.ui.theme.HuchaVirtualTheme
@@ -23,10 +25,18 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        val almacen = HuchaDataStore(applicationContext)
         setContent {
             HuchaVirtualTheme {
-                val viewModel: HuchaViewModel = viewModel()
-                val uiState by viewModel.uiState.collectAsState()
+                val viewModel: HuchaViewModel = viewModel(
+                    factory = viewModel() {
+                        initializer<HuchaViewModel>{
+                            HuchaViewModel(almacen)
+                        }
+                    }
+                )
+
+                val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
                 HuchaPantalla(
                     uiState = uiState,

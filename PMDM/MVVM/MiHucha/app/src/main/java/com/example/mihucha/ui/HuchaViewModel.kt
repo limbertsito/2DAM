@@ -1,52 +1,53 @@
 package com.example.mihucha.ui
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.mihucha.datastore.HuchaDataStore
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 
-class HuchaViewModel : ViewModel() {
+class HuchaViewModel (
+    private val almacen: HuchaDataStore
+): ViewModel() {
+
 
     private val _uiState = MutableStateFlow(HuchaUiState())
 
-    val uiState: StateFlow<HuchaUiState> = _uiState.asStateFlow()
+    val uiState: StateFlow<HuchaUiState> = almacen.datos.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.Eagerly,
+        initialValue = HuchaUiState()
+    )
 
 
     fun ingresarDinero(dinero: Int) {
 
-        _uiState.update { estadoActual ->
-            estadoActual.copy(
-                saldo = estadoActual.saldo + dinero,
-                numeroIngresos = estadoActual.numeroIngresos + 1
-            )
+        viewModelScope.launch {
+            almacen.ingresar(dinero)
         }
     }
 
     fun retirarDinero() {
-        _uiState.update { estadoActual ->
-            if (estadoActual.puedeRetirar) {
-                estadoActual.copy(
-                    saldo = estadoActual.saldo - CANTIDAD_RETIRO
-                )
-            } else {
-                estadoActual
-            }
+        viewModelScope.launch {
+            almacen.retirar()
         }
     }
 
     fun cambiarObjetivo(nuevoObjetivo: Int) {
-        _uiState.update { estadoActual ->
-            estadoActual.copy(objetivo = nuevoObjetivo)
+        viewModelScope.launch {
+            almacen.cambiarObjetivo(nuevoObjetivo)
         }
     }
 
     fun vaciarHucha() {
-        _uiState.update { estadoActual ->
-            estadoActual.copy(
-                saldo = 0,
-                numeroIngresos = 0
-            )
+        viewModelScope.launch {
+            almacen.vaciarHucha()
         }
     }
 }
