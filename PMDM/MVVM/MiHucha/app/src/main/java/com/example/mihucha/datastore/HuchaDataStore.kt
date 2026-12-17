@@ -35,7 +35,7 @@ class HuchaDataStore(context: Context) {
         HuchaUiState(
             saldo = preferences[CLAVE_INGRESOS] ?: SALDO_INICIAL,
             objetivo = preferences[CLAVE_OBJETIVO] ?: OBJETIVO_INICIAL,
-            ingresos = (preferences[CLAVE_INGRESOS] ?: INGRESO_INICIAL)
+            ingresos = preferences[CLAVE_INGRESOS] ?: INGRESO_INICIAL
         )
     }
 

@@ -4,22 +4,18 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
+
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.mihucha.datastore.HuchaDataStore
 import com.example.mihucha.ui.HuchaViewModel
 import com.example.mihucha.ui.HuchaPantalla
 import com.example.mihucha.ui.theme.HuchaVirtualTheme
-import com.example.mihucha.ui.theme.MiHuchaTheme
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -29,7 +25,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             HuchaVirtualTheme {
                 val viewModel: HuchaViewModel = viewModel(
-                    factory = viewModel() {
+                    factory = viewModelFactory {
                         initializer<HuchaViewModel>{
                             HuchaViewModel(almacen)
                         }
