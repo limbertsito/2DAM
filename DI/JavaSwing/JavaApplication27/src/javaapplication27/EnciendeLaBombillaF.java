@@ -4,6 +4,9 @@
  */
 package javaapplication27;
 
+import java.awt.Color;
+import javax.swing.ImageIcon;
+
 /**
  *
  * @author limbert.lovcub
@@ -15,6 +18,9 @@ public class EnciendeLaBombillaF extends javax.swing.JFrame {
      */
     public EnciendeLaBombillaF() {
         initComponents();
+        java.awt.Image imgApagada = new javax.swing.ImageIcon(getClass().getResource("/recursos/bombillaApagada.png"))
+                .getImage().getScaledInstance(150, 150, java.awt.Image.SCALE_SMOOTH);
+        lblBombilla.setIcon(new javax.swing.ImageIcon(imgApagada));
     }
 
     /**
@@ -26,31 +32,104 @@ public class EnciendeLaBombillaF extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        ToggleButton = new javax.swing.JToggleButton();
+        jPanel1 = new javax.swing.JPanel();
+        titulo = new javax.swing.JLabel();
+        lblBombilla = new javax.swing.JLabel();
+        btnInterruptor = new javax.swing.JToggleButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("Enciende la bombilla");
+        setIconImage(new javax.swing.ImageIcon(getClass().getResource("/recursos/bombilla.png")).getImage());
 
-        ToggleButton.setText("Pulsa");
+        titulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        titulo.setText("Enciende la Bombilla");
+
+        lblBombilla.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recursos/bombillaApagada.png"))); // NOI18N
+
+        btnInterruptor.setBackground(new java.awt.Color(255, 0, 51));
+        btnInterruptor.setText("OFF");
+        btnInterruptor.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnInterruptor.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                btnInterruptorItemStateChanged(evt);
+            }
+        });
+        btnInterruptor.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnInterruptorActionPerformed(evt);
+            }
+        });
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(titulo, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(lblBombilla, javax.swing.GroupLayout.PREFERRED_SIZE, 337, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(166, 166, 166))
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup()
+                        .addGap(137, 137, 137)
+                        .addComponent(btnInterruptor, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(190, Short.MAX_VALUE))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(21, 21, 21)
+                .addComponent(titulo)
+                .addGap(18, 18, 18)
+                .addComponent(lblBombilla, javax.swing.GroupLayout.PREFERRED_SIZE, 214, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnInterruptor, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(126, Short.MAX_VALUE))
+        );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(194, 194, 194)
-                .addComponent(ToggleButton, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(225, Short.MAX_VALUE))
+                .addGap(18, 18, 18)
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(197, 197, 197)
-                .addComponent(ToggleButton, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(263, Short.MAX_VALUE))
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 52, Short.MAX_VALUE))
         );
 
         pack();
+        setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnInterruptorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnInterruptorActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnInterruptorActionPerformed
+
+    private void btnInterruptorItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_btnInterruptorItemStateChanged
+        // TODO add your handling code here:
+        if (btnInterruptor.isSelected()) {
+            // Estado ENCENDIDO (ON)
+            btnInterruptor.setText("ON");
+            btnInterruptor.setBackground(java.awt.Color.GREEN);
+            java.awt.Image imgEncendida = new javax.swing.ImageIcon(getClass().getResource("/recursos/bombilla.png"))
+                    .getImage().getScaledInstance(150, 150, java.awt.Image.SCALE_SMOOTH);
+            lblBombilla.setIcon(new javax.swing.ImageIcon(imgEncendida));
+        } else {
+            // Estado APAGADO (OFF)
+            btnInterruptor.setText("OFF");
+            btnInterruptor.setBackground(java.awt.Color.RED);
+            java.awt.Image imgApagada = new javax.swing.ImageIcon(getClass().getResource("/recursos/bombillaApagada.png"))
+                    .getImage().getScaledInstance(150, 150, java.awt.Image.SCALE_SMOOTH);
+            lblBombilla.setIcon(new javax.swing.ImageIcon(imgApagada));
+        }
+    }//GEN-LAST:event_btnInterruptorItemStateChanged
 
     /**
      * @param args the command line arguments
@@ -83,11 +162,16 @@ public class EnciendeLaBombillaF extends javax.swing.JFrame {
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
                 new EnciendeLaBombillaF().setVisible(true);
+
             }
-        });
+        }
+        );
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JToggleButton ToggleButton;
+    private javax.swing.JToggleButton btnInterruptor;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JLabel lblBombilla;
+    private javax.swing.JLabel titulo;
     // End of variables declaration//GEN-END:variables
 }
