@@ -1,0 +1,6 @@
+liga_casa\liga_hibernate_casa\modelo\Equipo.class
+liga_casa\liga_hibernate_casa\dao\EquipoDAO.class
+liga_casa\liga_hibernate_casa\Liga_hibernate_casa.class
+liga_casa\liga_hibernate_casa\dao\ConsultasDAO.class
+liga_casa\liga_hibernate_casa\util\HibernateUtil.class
+liga_casa\liga_hibernate_casa\modelo\Jugador.class

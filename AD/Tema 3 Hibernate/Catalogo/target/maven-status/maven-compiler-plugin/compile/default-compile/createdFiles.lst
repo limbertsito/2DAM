@@ -1,0 +1,7 @@
+ad\catalogo\modelo\Producto.class
+ad\catalogo\controlador\ControladorCatalago.class
+ad\catalogo\dao\ProductoDAO.class
+ad\catalogo\util\HibernateUtil.class
+ad\catalogo\Catalogo.class
+ad\catalogo\dao\CategoriaDAO.class
+ad\catalogo\modelo\Categoria.class
