@@ -30,7 +30,8 @@ public class Pueblo {
     private Integer habitantes; // Integer (no int) para admitir null
 
     private Integer altitud;// Integer para admitir null
-
+    
+    //@Check(name = "ck_orden_fechas", constraints = "fecha_fin >= fecha_inicio") 
     @Column(name = "fecha_fundacion")
     private LocalDate fechaFundacion;// LocalDate opcional (null)
 

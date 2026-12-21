@@ -10,7 +10,6 @@ import ad.loveracubalimbert_ad_ra3.modelo.Pueblo;
 import ad.loveracubalimbert_ad_ra3.util.HibernateUtil;
 import ad.loveracubalimbert_ad_ra3.vista.VistaGeografia;
 import java.util.List;
-import java.util.Scanner;
 /**
  *
  * @author limbe

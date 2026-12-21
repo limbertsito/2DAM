@@ -28,10 +28,17 @@ public class Ciudad {
 
     @Column(nullable = false, length = 30)
     private String provincia;
-
+    
+    //@Size(min=3, max=50)Tamaño entre límites; permite null. 
+    //@Min(0) / @Max(10)Límites numéricos inclusivos; permiten null. 
+    //@Email
     @Column(nullable = false, name = "cod_postal", length = 5)
     private String codigoPostal;
-
+    
+    
+    // Ampliación: colocar sobre la entidad Producto. 
+    //@Check(name = "ck_stock_no_negativo",
+    //constraints = "stock is null or stock >= 0") 
     @Column(nullable = false)
     private int habitantes;
 

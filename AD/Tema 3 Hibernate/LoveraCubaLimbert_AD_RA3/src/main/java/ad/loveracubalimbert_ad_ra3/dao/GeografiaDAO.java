@@ -1,4 +1,4 @@
-/*
+     /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
@@ -52,6 +52,7 @@ public class GeografiaDAO {
     }
 
     //Insertar un pueblo en una ciudad existente, que se indicará por su nombre.
+    // nombre del padre y el objeto hijo
     public boolean insertarPueblo(String nombreCiudad, Pueblo p) {
         Transaction tx = null;
         try (Session s = HibernateUtil.getSessionFactory().openSession()) {

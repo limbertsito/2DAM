@@ -21,6 +21,7 @@ public class LoveraCubaLimbert_AD_RA3 {
 //        HibernateUtil.getSessionFactory();
 //        System.out.println("Tablas creadas correctamente.");
 //        HibernateUtil.cerrar();
+
         GeografiaDAO dao = new GeografiaDAO();
         VistaGeografia vista = new VistaGeografia();
         

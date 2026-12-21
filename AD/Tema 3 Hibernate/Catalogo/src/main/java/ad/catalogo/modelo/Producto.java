@@ -24,12 +24,16 @@ public class Producto {
     @Column(nullable = false, length = 60)
     private String nombre;
 
+    // Ampliación: colocar sobre la entidad Producto. 
+    //@Check(name = "ck_stock_no_negativo",
+    //constraints = "stock is null or stock >= 0") 
     private Integer stock;     // Integer admite nul
     private Integer pesoGramos; // Nombre de columna por defect
 
     @Column(name = "fecha_alta")
     private LocalDate fechaAlta;
-
+  
+    
     @ManyToOne(optional = false)
 
     // En Producto.java: muchos productos, una categoría

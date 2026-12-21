@@ -20,7 +20,7 @@ public class VistaGeografia {
     private final Scanner sc = new Scanner(System.in);
 
     public int mostrarMenu() {
-        System.out.println("\n=== MENÚ GESTIÓN DE GEOGRAFÍA (HIBERNATE) ===");
+        System.out.println("\n=== MENÚ GESTIÓN DE GEOGRAFÍA ===");
         System.out.println("1. Insertar una ciudad");
         System.out.println("2. Insertar un pueblo en una ciudad existente");
         System.out.println("3. Consultar todas las ciudades");
@@ -38,9 +38,9 @@ public class VistaGeografia {
     // --- LECTURA DE DATOS DE CIUDAD ---
     public Ciudad pedirDatosCiudad() {
         System.out.println("\n--- DATOS DE LA NUEVA CIUDAD ---");
-        String nombre = pedirStringObligatorio("Nombre de la ciudad: ");
-        String provincia = pedirStringObligatorio("Provincia: ");
-        String cp = pedirCodigoPostal();
+        String nombre = pedirCadena("Nombre de la ciudad: ", 1, 50); // Ajusta el 50 al length de tu @Column
+        String provincia = pedirCadena("Provincia: ", 1, 50);
+        String cp = pedirCadena("Código postal (exactamente 5 caracteres): ", 5, 5); // Mínimo 5, máximo 5
         int habitantes = pedirEnteroObligatorio("Habitantes: ");
         boolean capital = pedirBooleano("¿Es capital de provincia? (sí/no): ");
 
@@ -51,7 +51,7 @@ public class VistaGeografia {
     // --- LECTURA DE DATOS DE PUEBLO ---
     public Pueblo pedirDatosPueblo() {
         System.out.println("\n--- DATOS DEL NUEVO PUEBLO ---");
-        String nombre = pedirStringObligatorio("Nombre del pueblo: ");
+        String nombre = pedirCadena("Nombre del pueblo: ", 1, 50); // Ajusta el 50 al length de tu @Column
         Integer habitantes = pedirEnteroOpcional("Habitantes (dejar vacío para null): ");
         Integer altitud = pedirEnteroOpcional("Altitud en metros (dejar vacío para null): ");
         LocalDate fecha = pedirFechaOpcional("Fecha fundación (AAAA-MM-DD, dejar vacío para null): ");
@@ -61,7 +61,7 @@ public class VistaGeografia {
 
     //Pide el nombre de la ciudad necesario para asociar un pueblo o para hacer una búsqueda. 
     public String pedirNombreCiudad() {
-        return pedirStringObligatorio("Introduce el nombre de la ciudad: ");
+        return pedirCadena("Introduce el nombre de la ciudad: ", 1, 50);
     }
 
     //==========================================================================
@@ -100,18 +100,66 @@ public class VistaGeografia {
         System.out.println(msg);
     }
 
+    public void mostrarError(String msg) {
+        System.err.println(msg);
+    }
+
     //===================================================================
 // MÉTODOS AUXILIARES DE VALIDACIÓN  -> COPIA Y PEGA TAL CUAL
     // =========================================================================
-    // Obliga al usuario a escribir algo (no permite Intro vacío)
-    private String pedirStringObligatorio(String msg) {
+    /**
+     * Metodo para pedir una cadena con una longitud minima y una longitud
+     * maxima
+     *
+     * @param msg
+     * @param min
+     * @param max
+     * @return Cadena que se pide
+     */
+    public String pedirCadena(String msg, int min, int max) {
         while (true) {
             System.out.print(msg);
-            String val = sc.nextLine().trim();
-            if (!val.isEmpty()) {
-                return val;
+            String entrada = sc.nextLine().trim();
+
+            if (entrada.length() >= min && entrada.length() <= max) {
+                return entrada;
             }
-            System.out.println("Error: Este campo es obligatorio.");
+
+            if (min == max) {
+                mostrarError("La longitud debe ser exactamente de " + min + " caracteres.");
+            } else {
+                mostrarError("La longitud debe estar entre " + min + " y " + max + " caracteres.");
+            }
+        }
+    }
+
+    /**
+     * Pide una cadena opcional con una longitud mínima y máxima cuando el
+     * usuario sí introduce texto. Si pulsa Enter vacío, devuelve null.
+     *
+     * @param msg Mensaje a mostrar.
+     * @param min Longitud mínima si se introduce texto.
+     * @param max Longitud máxima permitida.
+     * @return Cadena válida o null si se deja vacío.
+     */
+    public String pedirCadenaOpcional(String msg, int min, int max) {
+        while (true) {
+            System.out.print(msg);
+            String entrada = sc.nextLine().trim();
+
+            if (entrada.isEmpty()) {
+                return null;
+            }
+
+            if (entrada.length() >= min && entrada.length() <= max) {
+                return entrada;
+            }
+
+            if (min == max) {
+                mostrarError("La longitud debe ser exactamente de " + min + " caracteres (o pulsa Enter para dejarlo vacío).");
+            } else {
+                mostrarError("La longitud debe estar entre " + min + " y " + max + " caracteres (o pulsa Enter para dejarlo vacío).");
+            }
         }
     }
 
@@ -177,11 +225,18 @@ public class VistaGeografia {
         if (entrada.isEmpty()) {
             return null; // Devuelve NULL si pulsa Intro
         }
+
         try {
             return LocalDate.parse(entrada); // Convierte texto "2024-05-15" a LocalDate
+            // Si se exigiera una fecha no futura (y fuera opcional):
+            //if (fechaAlta != null && fechaAlta.isAfter(java.time.LocalDate.now()))
+            //{ throw new IllegalArgumentException("La fecha no puede ser futura."); }
+
         } catch (DateTimeParseException e) {
             System.out.println("Formato de fecha incorrecto (debe ser AAAA-MM-DD). Se asignará null.");
             return null;
         }
     }
+//=======================================================
+
 }
